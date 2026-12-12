@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rover Rescue · Rafay Qureshi</title>
+    <meta
+      name="description"
+      content="Draw a maze around a trapped rover. See which walls it needs removed and replay the cheapest escape."
+    />
+    <link rel="stylesheet" href="desk.css" />
+  </head>
+  <body style="--hi: #c9f57d">
+    <header>
+      <a class="brand" href="./"><i></i>Rover Rescue</a>
+      <nav>
+        <a class="repo" href="https://github.com/rafayyqureshi/rover-rescue"
+          >GitHub ↗︎</a
+        ><a href="lab.html">Train rover ↗︎</a>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <div class="k">N° 07 &nbsp; / &nbsp; Robot planning</div>
+          <h1>Teach a rover to get unstuck.</h1>
+        </div>
+        <p>
+          Draw a maze around a trapped rover. See which walls it needs removed
+          and replay the cheapest escape.
+        </p>
+      </div>
+      <div class="desk">
+        <section class="scene">
+          <div class="meta">
+            <span id="title"></span
+            ><output aria-live="polite" id="status"></output>
+          </div>
+          <div class="display">
+            <canvas
+              id="stage"
+              width="960"
+              height="500"
+              aria-label="Robot planning visualization"
+            ></canvas>
+            <div id="extra"></div>
+          </div>
+          <div class="tools" id="tools"></div>
+        </section>
+        <aside class="ctrl" id="ctrl"></aside>
+      </div>
+      <details>
+        <summary>How it works &amp; limitations</summary>
+        <p>
+          A lexicographic path search first minimizes the number of removed
+          walls and then minimizes path cost, with water priced at four steps.
+          Costs refer to the toy grid. The separate lab trains policies by trial
+          and error.
+        </p>
+        <br /><a
+          href="https://github.com/rafayyqureshi/rover-rescue/blob/main/GUIDE.md"
+          style="color: #c9f57d"
+          >Read the train rover guide ↗︎</a
+        >
+      </details>
+    </main>
+    <footer>
+      <a href="https://github.com/rafayyqureshi">Rafay Qureshi ↗︎</a
+      ><span>Local processing · No API key</span
+      ><a href="https://github.com/rafayyqureshi/rover-rescue">Source code ↗︎</a>
+    </footer>
+    <script src="engine.js"></script>
+    <script src="core.js"></script>
+    <script src="desk.js"></script>
+    <script src="tool.js"></script>
+  </body>
+</html>

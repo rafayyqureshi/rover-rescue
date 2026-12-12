@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PolicyGarden · Reinforcement learning</title>
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <i data-ico="bot"></i>PolicyGarden
+          <span class="badge">Reinforcement learning</span>
+        </div>
+        <div class="tools">
+          <button id="help" data-ico="circle-help" aria-label="How it works">
+            <span>How it works</span></button
+          ><button data-ico="download" id="export" aria-label="Export Q table">
+            <span>Export Q table</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Teach a rover to find the flower.</h1>
+          <p>
+            Plan a path through an editable garden and watch the policy learn.
+          </p>
+        </div>
+        <div class="tools">
+          <select aria-label="World" id="world">
+            <option value="pond">Lily ponds</option>
+            <option value="maze">Hedge maze</option>
+            <option value="open">Open meadow</option></select
+          ><button id="reset" data-ico="rotate-ccw">Reset world</button>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="stack">
+          <section class="card game">
+            <div class="head">
+              <div class="tools" id="edit">
+                <button class="mini active" data-tool="inspect">Inspect</button
+                ><button class="mini" data-tool="rock">Tree</button
+                ><button class="mini" data-tool="pond">Pond</button
+                ><button class="mini" data-tool="grass">Erase</button>
+              </div>
+              <label
+                ><input id="arrows" type="checkbox" checked /> Show
+                policy</label
+              >
+            </div>
+            <div class="grass"><div id="board"></div></div>
+            <div class="row wrap bottom">
+              <div>
+                <b id="result"></b>
+                <div id="info" class="muted"></div>
+              </div>
+              <button class="primary" id="walk" data-ico="play">
+                Run policy
+              </button>
+            </div>
+          </section>
+          <div class="card">
+            <div class="head">
+              <h2>Training history</h2>
+              <span class="muted">Success per 50 episodes</span>
+            </div>
+            <div class="graph">
+              <svg id="chart" viewBox="0 0 680 139"></svg>
+            </div>
+          </div>
+        </div>
+        <aside class="stack">
+          <section class="card pad">
+            <div class="row">
+              <h2>Q-learning</h2>
+              <span id="counter" class="tag"></span>
+            </div>
+            <div class="row score">
+              <div><small>Test success</small><b id="rate"></b></div>
+              <div><small>Planner baseline</small><b id="optimum"></b></div>
+            </div>
+            <div class="meter"><i id="fill"></i></div>
+            <small>100 fresh simulated trials per policy</small>
+            <label class="label"
+              ><div class="row">Exploration ε <output id="e"></output></div>
+              <input
+                type="range"
+                id="epsilon"
+                min="0"
+                max=".9"
+                step=".01"
+                value=".19"
+            /></label>
+            <label class="label"
+              ><div class="row">Learning rate α <output id="a"></output></div>
+              <input
+                type="range"
+                id="alpha"
+                min=".01"
+                max=".8"
+                step=".01"
+                value=".24"
+            /></label>
+            <label class="label"
+              ><div class="row">Slip probability <output id="s"></output></div>
+              <input
+                type="range"
+                id="slip"
+                min="0"
+                max=".5"
+                step=".01"
+                value=".08"
+            /></label>
+            <p class="muted">
+              Editing a cell or a parameter starts a fresh training run.
+            </p>
+            <div class="flex top">
+              <button class="primary full" id="train">Train 500</button
+              ><button class="secondary full" id="batch">Train 2,000</button>
+            </div>
+            <button class="full top" id="clear">Clear learning</button>
+          </section>
+          <section class="card pad">
+            <h2>State inspector</h2>
+            <p class="muted" id="cell"></p>
+            <div id="values"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="msg" role="status"></div>
+    <script src="./icons.js"></script>
+    <script src="./utils.js"></script>
+    <script src="./engine.js"></script>
+    <script src="./app.js"></script>
+  <div style="text-align:center;padding:24px;font:14px sans-serif"><a href="./" style="color:inherit">← Back to Rover Rescue</a></div></body>
+</html>

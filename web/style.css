@@ -1,0 +1,134 @@
+:root {
+  --bg: #f4f5ed;
+  --accent: #236545;
+  --tint: #e0f0dd;
+  --fg: #18392d;
+  --sub: #597366;
+  --line: #dce4d9;
+  --radius: 18px;
+}
+.brand i {
+  border-radius: 12px 12px 4px 12px;
+}
+.heading h1 {
+  font-family: DM;
+  font-weight: 790;
+}
+.grass {
+  padding: 0 19px;
+}
+.head {
+  border: 0;
+}
+#edit button.active {
+  background: var(--fg);
+  color: white;
+}
+#board {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 3px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #87b479;
+  overflow: hidden;
+  box-shadow: 0 5px #598d5c;
+}
+#board button {
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 12%;
+  background: #c1e299;
+  box-shadow: inset 0 -4px #93c67a;
+}
+#board button:nth-child(2n) {
+  background: #b8de97;
+}
+#board button:hover,
+#board .picked {
+  outline: 3px solid #2f7145;
+  outline-offset: -3px;
+}
+#board button.pond {
+  background: #7bcdd8;
+  box-shadow:
+    inset 0 3px #55a6ac,
+    inset 0 -3px #b8ede9;
+}
+#board svg {
+  width: 100%;
+  height: 100%;
+}
+.trail:before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 13%;
+  background: #fff09790;
+}
+.bottom {
+  padding: 24px 20px 18px;
+}
+.score {
+  padding: 20px 0 12px;
+}
+.score b {
+  display: block;
+  font-size: 1.96rem;
+  letter-spacing: -0.055em;
+  font-family: DM;
+}
+.meter {
+  height: 8px;
+  border-radius: 12px;
+  background: var(--tint);
+  margin-bottom: 6px;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #53a36d;
+}
+.graph {
+  padding: 3px 20px 18px;
+}
+.graph svg {
+  width: 100%;
+  font-size: 12px;
+}
+#values .row {
+  margin-top: 11px;
+  font-size: 0.92rem;
+}
+#values i {
+  height: 8px;
+  background: #83bc80;
+  border-radius: 8px;
+  display: block;
+}
+#cell {
+  margin-top: 8px;
+}
+#edit {
+  gap: 5px;
+}
+@media (max-width: 660px) {
+  #board {
+    padding: 4px;
+    gap: 2px;
+  }
+  .grass {
+    padding: 0 9px;
+  }
+  #edit .mini {
+    padding: 6px 9px;
+  }
+  .bottom {
+    padding: 20px 12px 12px;
+  }
+}

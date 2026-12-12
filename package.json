@@ -1,0 +1,12 @@
+{
+  "name": "rover-rescue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draw a maze around a trapped rover. See which walls it needs removed and replay the cheapest escape.",
+  "scripts": {
+    "test": "node --test tests/garden.test.cjs tests/experiment.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
