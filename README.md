@@ -2,7 +2,7 @@
  
 **Teach a rover to get unstuck.** Draw a maze around a trapped rover. See which walls it needs removed and replay the cheapest escape.
 
-[Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
+[Live demo](https://rover-rescue-rafay.netlify.app/) · [Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
 
 ![Rover Rescue workspace](preview.webp)
 
